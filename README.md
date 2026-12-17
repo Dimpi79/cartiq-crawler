@@ -156,6 +156,24 @@ curl http://localhost:8000/monitoring/metrics
 # Get system status
 curl http://localhost:8000/monitoring/status
 ```
+curl http://localhost:8000/monitoring/live
+
+curl http://localhost:8000/monitoring/ready
+
+livenessProbe:
+  httpGet:
+    path: /monitoring/live
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 30
+
+readinessProbe:
+  httpGet:
+    path: /monitoring/ready
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  failureThreshold: 3
 
 ### Adding Domains
 
