@@ -39,6 +39,8 @@ async def ready_check(request: Request, db: AsyncSession = Depends(get_db)):
         )
 
     return {"status": "ready"}
+
+
 @router.get("/health", 
          summary="Health check endpoint",
          description="Check the health status of the application and its dependencies.")

@@ -1,8 +1,13 @@
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from database import get_db
-from main import app
+from routers.monitoring import router
+
+
+app = FastAPI()
+app.include_router(router)
 
 
 class HealthyDatabase:
